@@ -226,8 +226,9 @@ takes hex only, so its colors are duplicated from `colors.toml`;
 
 Input-method configuration moved to the `ryuhzk.ime` Omarchy plugin, which owns
 the Fcitx5 preferences, the Rime schemas and dictionaries, and the Classic UI
-theme. This repository keeps only the Hyprland left Shift toggle in
-`config/hypr/input.lua`.
+theme. Switching with a lone left Shift is Fcitx5's own (Omarchy sets it as
+`AltTriggerKeys`), so `config/hypr/input.lua` must not toggle Fcitx5 as well:
+two toggles per tap cancel out, and `./check hypr` fails if one comes back.
 
 ## Voxtype dictation
 

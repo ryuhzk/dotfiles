@@ -6,7 +6,7 @@ codex = "latest"
 gh = "latest"
 go = "latest"
 java = "temurin-17"
-node = "26.5.0"
+node = "latest"
 "npm:@puffinstudio/fizzyx" = { version = "latest", allow_low_downloads = true }
 "npm:agent-device" = { version = "latest", allow_low_downloads = true }
 "npm:eas-cli" = "latest"

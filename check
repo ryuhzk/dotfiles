@@ -149,12 +149,11 @@ check_hypr() {
     fail "Missing Hyprland input configuration"
     return
   }
-  grep -q 'input.keyboard.key' "$file" ||
-    fail "Hyprland input configuration does not monitor keyboard events"
-  grep -q 'fcitx5-remote -t' "$file" ||
-    fail "Hyprland input configuration does not toggle Fcitx5"
-  grep -q 'local left_shift_keycode = 50' "$file" ||
-    fail "Hyprland input configuration does not identify left Shift"
+  # Fcitx5 toggles on a lone left Shift itself; a second toggle cancels it.
+  if grep -q 'fcitx5-remote -t' "$file"; then
+    fail "Hyprland input configuration toggles Fcitx5, which already switches on left Shift"
+    return
+  fi
   ok "Hyprland input configuration is valid"
 }
 

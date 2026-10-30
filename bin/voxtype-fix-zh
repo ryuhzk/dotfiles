@@ -16,7 +16,7 @@ import urllib.request
 
 CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
                       "omarchy-translation", "config.env")
-TIMEOUT_SECONDS = 4
+TIMEOUT_SECONDS = 8
 
 SYSTEM = (
     "You fix speech-recognition errors in Chinese dictation. The input is what a speech "

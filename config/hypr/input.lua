@@ -56,24 +56,6 @@
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
 
--- Fcitx5 does not receive modifier-only release events reliably through the
--- Wayland input-method protocol. Treat a standalone left Shift tap as the
--- existing Ctrl+Space input-method toggle while preserving Shift shortcuts.
-local left_shift_keycode = 50
-local left_shift_tap = false
-
-hl.on("input.keyboard.key", function(key, _, state)
-  if key == left_shift_keycode then
-    if state == 1 then
-      left_shift_tap = true
-    elseif state == 0 and left_shift_tap then
-      left_shift_tap = false
-      hl.exec_cmd("fcitx5-remote -t")
-    end
-    return
-  end
-
-  if state == 1 then
-    left_shift_tap = false
-  end
-end)
+-- No left Shift input-method toggle here: Omarchy has Fcitx5 switch on a lone
+-- left Shift itself (its AltTriggerKeys), so a second toggle from a key hook
+-- would undo every switch.

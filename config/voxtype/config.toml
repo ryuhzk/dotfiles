@@ -110,7 +110,7 @@ pre_type_delay_ms = 0
 # through unchanged on any failure. The script lives in bin/ of the dotfiles.
 [output.post_process]
 command = "$HOME/.local/bin/voxtype-fix-zh"
-timeout_ms = 6000
+timeout_ms = 10000
 
 [output.notification]
 # Show notification when recording starts (hotkey pressed)
