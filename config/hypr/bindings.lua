@@ -10,11 +10,11 @@ o.bind("SUPER + CTRL + SHIFT + V", "Send clipboard to Mac", "/home/ryu/.local/bi
 o.bind("SUPER + ALT + T", "Translate selection in place",
   "/home/ryu/.config/omarchy/plugins/ryuhzk.translation/translation.py --replace")
 
--- Push-to-talk that types English: hold F10, speak Chinese, release. F9 (Omarchy's
--- own binding) stays plain Chinese dictation. The `english` profile in
--- ~/.config/voxtype/config.toml translates the transcript with the local model.
-o.bind("F10", "Dictate Chinese as English (push-to-talk)", "voxtype record start --profile english")
-o.bind("F10", "Stop dictation (push-to-talk)", "voxtype record stop", { release = true })
+-- Hold Right Alt to dictate Chinese as English (replaces F10 and Omarchy's
+-- default Right Alt dictation). Hyprland 0.57.2 does not match the Alt_R
+-- keysym on this HHKB, so bind the right-Alt keycode directly.
+hl.unbind("ALT + Alt_R")
+o.bind_hold("code:108", "Dictate Chinese as English (push-to-talk)", "voxtype record start --profile english", "Stop dictation (push-to-talk)", "voxtype record stop", { ignore_mods = true })
 
 
 o.bind("ALT + SPACE", o.dsp.global("hex:dictation"))
